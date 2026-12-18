@@ -80,10 +80,13 @@ basicpy = ["basicpy>=2.0"]
 
 [tool.uv]
 # basicpy 2.0.0 pins scipy<1.13; linum-basic requires a newer scipy. Override only for BaSiCPy resolution.
-# hyperactive 4.8.0, which basicpy needs, pins pandas<3.0.0; the dev tools here use pandas 3.
+# hyperactive 4.8.0, which basicpy needs, and gradient-free-optimizers 1.13.0, which hyperactive needs,
+# both pin pandas<3.0.0; the dev tools here use pandas 3. Lifting only one of the two makes the resolver
+# fall back to a gradient-free-optimizers release from before that pin.
 override-dependencies = [
     { package = { name = "basicpy" }, dependencies = ["scipy>=1.18"] },
     { package = { name = "hyperactive" }, dependencies = ["pandas>=3"] },
+    { package = { name = "gradient-free-optimizers" }, dependencies = ["pandas>=3"] },
 ]
 
 [tool.uv.sources]
