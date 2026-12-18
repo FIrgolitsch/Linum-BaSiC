@@ -32,6 +32,7 @@ Covered invariants (T02):
 
 from __future__ import annotations
 
+from collections.abc import Generator
 from typing import Any
 
 import numpy as np
@@ -56,7 +57,7 @@ ATOL = 1e-4
 
 
 @pytest.fixture(autouse=True)
-def _reset_alm_step_cache() -> None:
+def _reset_alm_step_cache() -> Generator[None]:
     """Ensure each test builds a fresh ``_alm_core_step`` closure.
 
     ``_build_alm_step`` caches its closure by

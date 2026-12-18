@@ -14,75 +14,81 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
 ]
 dependencies = [
-    "numpy>=2.2",
-    "scipy>=1.15",
-    "opencv-python>=4.11",
-    "tqdm>=4.67",
-    "zarr>=3",
-    "ome-zarr>=0.10",
-    "optuna>=3.6",
-    "joblib>=1.4",
+    "numpy>=2.5",
+    "scipy>=1.18",
+    "opencv-python>=5.1",
+    "tqdm>=4.70",
+    "zarr>=3.4",
+    "ome-zarr>=0.21",
+    "optuna>=5.1",
+    "joblib>=1.6",
 ]
 
 [project.optional-dependencies]
-gpu = ["torch>=2.7"]
+gpu = ["torch>=2.16"]
 viz = [
-    "matplotlib>=3.10",
+    "matplotlib>=3.11",
     "matplotlib-scalebar>=0.9",
-    "scienceplots>=2.1",
+    "scienceplots>=2.2",
 ]
 docs = [
-    "sphinx>=9.1",
-    "pydata-sphinx-theme>=0.17",
-    "sphinx-autoapi>=3.8",
-    "sphinx-argparse>=0.5",
-    "sphinx-design>=0.7",
-    "sphinxcontrib-mermaid>=1.0",
-    "myst-parser>=5.0",
-    "linkify-it-py>=2.1",
+    "sphinx>=9.2",
+    "pydata-sphinx-theme>=0.25",
+    "sphinx-autoapi>=3.9",
+    "sphinx-argparse>=0.6",
+    "sphinx-design>=0.8",
+    "sphinxcontrib-mermaid>=2.1",
+    "myst-parser>=5.2",
+    "linkify-it-py>=2.2",
     "sphinx-copybutton>=0.5",
-    "sphinx-notfound-page>=1.0",
-    "sphinx-sitemap>=2.6",
-    "sphinxext-opengraph>=0.9",
+    "sphinx-notfound-page>=1.1",
+    "sphinx-sitemap>=2.9",
+    "sphinxext-opengraph>=0.13",
     "nbsphinx>=0.9",
-    "ipykernel>=6.29",
-    "ipywidgets>=8.0",
-    "matplotlib>=3.10",
+    "ipykernel>=7.4",
+    "ipywidgets>=8.1",
+    "matplotlib>=3.11",
     "matplotlib-scalebar>=0.9",
-    "scienceplots>=2.1",
+    "scienceplots>=2.2",
 ]
 validation = [
     "sbh-simulator @ git+https://github.com/linum-uqam/sbh_simulator.git@110a59d7b0c150eb096fd4b9c63cc7633f785cd3",
 ]
 dev = [
-    "pytest>=8.4",
-    "pytest-cov>=6.1",
-    "ruff>=0.11",
-    "ty>=0.0.1a14",
-    "numpydoc>=1.9",
-    "pre-commit>=4.2",
-    "matplotlib>=3.10",
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "ruff>=0.17",
+    "ty>=1.5",
+    "numpydoc>=1.11",
+    "pre-commit>=4.7",
+    "matplotlib>=3.11",
     "matplotlib-scalebar>=0.9",
-    "scienceplots>=2.1",
-    "pandas>=2.2",
+    "scienceplots>=2.2",
+    "pandas>=3.1",
     "pyyaml>=6",
 ]
 notebooks = [
-    "matplotlib>=3.10",
+    "matplotlib>=3.11",
     "matplotlib-scalebar>=0.9",
-    "scienceplots>=2.1",
-    "notebook>=7.3",
-    "ipykernel>=6.29",
-    "ipywidgets>=8.0",
+    "scienceplots>=2.2",
+    "notebook>=7.7",
+    "ipykernel>=7.4",
+    "ipywidgets>=8.1",
 ]
 # Supplementary BaSiCPy reference comparison for harness sidecars (D-09); not required for core fitting.
 basicpy = ["basicpy>=2.0"]
 
 [tool.uv]
-# basicpy 2.0.0 pins scipy<1.13; linum-basic requires scipy>=1.15. Override only for BaSiCPy resolution.
+# basicpy 2.0.0 pins scipy<1.13; linum-basic requires a newer scipy. Override only for BaSiCPy resolution.
+# hyperactive 4.8.0, which basicpy needs, pins pandas<3.0.0; the dev tools here use pandas 3.
 override-dependencies = [
-    { package = { name = "basicpy" }, dependencies = ["scipy>=1.15"] },
+    { package = { name = "basicpy" }, dependencies = ["scipy>=1.18"] },
+    { package = { name = "hyperactive" }, dependencies = ["pandas>=3"] },
 ]
+
+[tool.uv.sources]
+# ome-zarr 0.22.0 is a tag of the repository and is not on PyPI, where the last release is 0.21.0.
+ome-zarr = { git = "https://github.com/ome-zarr-py/ome-zarr-py.git", tag = "v0.22.0" }
 
 [project.scripts]
 basic = "linum_basic.cli:main"
@@ -188,7 +194,9 @@ include = ["tests/**", "**/test_*.py", "**/conftest.py"]
 
 [tool.ty.overrides.rules]
 possibly-unresolved-reference = "ignore"
-unresolved-attribute = "ignore"
+# ty 1.x split the former unresolved-attribute rule in two.
+missing-attribute = "ignore"
+missing-union-attribute = "ignore"
 invalid-assignment = "ignore"
 
 # ---------------------------------------------------------------------------

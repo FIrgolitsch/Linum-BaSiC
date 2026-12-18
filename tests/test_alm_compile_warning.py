@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import warnings
+from collections.abc import Generator
 from typing import Any
 
 import numpy as np
@@ -34,7 +35,7 @@ def _compile_raises(*args: Any, **kwargs: Any) -> None:
 
 
 @pytest.fixture(autouse=True)
-def _reset_alm_step_cache() -> None:
+def _reset_alm_step_cache() -> Generator[None]:
     _clear_alm_caches()
     yield
     _clear_alm_caches()

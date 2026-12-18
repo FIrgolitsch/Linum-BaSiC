@@ -626,10 +626,11 @@ def fit_mosaic(
         device=user_kwargs.get("device"),
     )
 
+    params: dict[str, Any]
     if strategy == "auto":
         resolved = resolve_auto_strategy(context, user_kwargs=user_kwargs)
         strategy_meta = dict(resolved.strategy_metadata)
-        params: dict[str, Any] = {**resolved.basic_kwargs, **user_kwargs}
+        params = {**resolved.basic_kwargs, **user_kwargs}
     else:
         strat = resolve_strategy(
             strategy,
